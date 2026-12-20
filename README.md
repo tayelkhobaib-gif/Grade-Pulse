@@ -21,10 +21,8 @@ An interactive, clean **GPA & CGPA Calculator** web app built with **Python**, *
 - **Streamlit**
 - **HTML & CSS** (custom light theme)
 
----
+🔗 **[Live Demo](https://grade-pulse-wb5sjskrjuxmcdtmsnxrbp.streamlit.app/)**
 
-## 🚀 Run Locally
-```bash
 git clone [https://github.com/tayelkhobaib-gif/Grade-Pulse.git](https://github.com/tayelkhobaib-gif/Grade-Pulse.git)
 cd Grade-Pulse
 pip install -r requirements.txt
