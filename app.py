@@ -3,7 +3,7 @@ from datetime import date
 
 # Page setup
 st.set_page_config(
-    page_title="GradePulse | SGPA & CGPA Calculator",
+    page_title="GradePulse | GPA & CGPA Calculator",
     page_icon="🎓",
     layout="centered"
 )
@@ -78,7 +78,7 @@ st.markdown("""
         from { opacity: 0; transform: translateY(8px); }
         to { opacity: 1; transform: translateY(0); }
     }
-    .result-card .sgpa-label {
+    .result-card .gpa-label {
         font-size: 0.85rem;
         text-transform: uppercase;
         letter-spacing: 2px;
@@ -86,7 +86,7 @@ st.markdown("""
         margin-bottom: 6px;
         font-weight: 600;
     }
-    .result-card .sgpa-score {
+    .result-card .gpa-score {
         font-size: 3.3rem;
         font-weight: 800;
         color: #065f46;
@@ -149,7 +149,7 @@ st.markdown("""
 st.markdown("""
 <div class="hero-box">
     <h1>🎓 GradePulse</h1>
-    <p>Interactive SGPA & CGPA calculator built with Python, HTML/CSS & Streamlit</p>
+    <p>Interactive GPA & CGPA calculator built with Python, HTML/CSS & Streamlit</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -168,7 +168,7 @@ GRADE_POINTS = {
     "F": 0.0,
 }
 
-# Top settings: number of courses & target SGPA
+# Top settings: number of courses & target GPA
 col_a, col_b = st.columns(2)
 with col_a:
     num_courses = st.selectbox(
@@ -177,8 +177,8 @@ with col_a:
         index=4  # Defaults to 5
     )
 with col_b:
-    target_sgpa = st.number_input(
-        "🎯 Target SGPA (optional goal)",
+    target_gpa = st.number_input(
+        "🎯 Target GPA (optional goal)",
         min_value=0.0,
         max_value=4.0,
         value=3.50,
@@ -247,17 +247,17 @@ st.markdown("<br>", unsafe_allow_html=True)
 
 # Calculate button
 if st.button("Calculate My Results", use_container_width=True):
-    sgpa = total_points / total_credits
-    percentage = (sgpa / 4.0) * 100
+    gpa = total_points / total_credits
+    percentage = (gpa / 4.0) * 100
 
     # Status badge
-    if sgpa >= 3.5:
+    if gpa >= 3.5:
         status = "Outstanding! Dean's List Territory 🌟"
         badge_color = "#059669"
-    elif sgpa >= 3.0:
+    elif gpa >= 3.0:
         status = "Great Job! Keep the Momentum 💪"
         badge_color = "#0284c7"
-    elif sgpa >= 2.5:
+    elif gpa >= 2.5:
         status = "Solid Effort — Push Higher Next Time 📚"
         badge_color = "#d97706"
     else:
@@ -281,8 +281,8 @@ if st.button("Calculate My Results", use_container_width=True):
     # Main result card
     st.markdown(f"""
     <div class="result-card">
-        <div class="sgpa-label">Your Semester GPA</div>
-        <div class="sgpa-score">{sgpa:.2f} / 4.00</div>
+        <div class="gpa-label">Your Semester GPA</div>
+        <div class="gpa-score">{gpa:.2f} / 4.00</div>
         <div class="status-badge" style="background-color: {badge_color};">{status}</div>
         <div class="stat-row">
             <div class="stat-pill">
@@ -303,18 +303,18 @@ if st.button("Calculate My Results", use_container_width=True):
     """, unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.progress(sgpa / 4.0)
+    st.progress(gpa / 4.0)
 
     # Target GPA Checker
-    diff = sgpa - target_sgpa
+    diff = gpa - target_gpa
     if diff >= 0:
         st.markdown(
-            f'<div class="insight-box">🎯 <strong>Target Achieved!</strong> You beat your goal of <strong>{target_sgpa:.2f}</strong> by <strong>+{diff:.2f}</strong> points.</div>',
+            f'<div class="insight-box">🎯 <strong>Target Achieved!</strong> You beat your goal of <strong>{target_gpa:.2f}</strong> by <strong>+{diff:.2f}</strong> points.</div>',
             unsafe_allow_html=True
         )
     else:
         st.markdown(
-            f'<div class="insight-box">🎯 <strong>Target Check:</strong> You are <strong>{abs(diff):.2f}</strong> points away from your goal of <strong>{target_sgpa:.2f}</strong>.</div>',
+            f'<div class="insight-box">🎯 <strong>Target Check:</strong> You are <strong>{abs(diff):.2f}</strong> points away from your goal of <strong>{target_gpa:.2f}</strong>.</div>',
             unsafe_allow_html=True
         )
 
@@ -349,8 +349,8 @@ if st.button("Calculate My Results", use_container_width=True):
         "",
         f"Total Credit Hours: {int(total_credits)}",
         f"Total Quality Points: {total_points:.1f}",
-        f"Semester GPA (SGPA): {sgpa:.2f} / 4.00",
-        f"Target SGPA: {target_sgpa:.2f}",
+        f"GPA: {gpa:.2f} / 4.00",
+        f"Target GPA: {target_gpa:.2f}",
     ])
     if updated_cgpa is not None:
         report_lines.append(f"Updated CGPA: {updated_cgpa:.2f} / 4.00")
